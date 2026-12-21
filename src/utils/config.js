@@ -11,12 +11,12 @@ export const siteConfig = {
   },
   contact: {
     // Replace with your real WhatsApp number (country code, no + or spaces)
-    whatsapp: '201000000000',
+    whatsapp: '+966549778051',
     whatsappDisplay: '[رقم الواتساب]',
     email: '[البريد الإلكتروني]',
   },
   social: {
-    instagram: 'https://instagram.com/',
+    instagram: 'https://instagram.com/wesal.sa',
     facebook: 'https://facebook.com/',
     tiktok: 'https://tiktok.com/',
   },

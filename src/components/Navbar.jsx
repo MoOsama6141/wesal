@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Menu, MessageCircle, X } from 'lucide-react'
-import logo from '../assets/logo/wesal-logo.jpeg'
+import logo from '../assets/logo/wesal-logo.png'
 import { useLanguage } from '../context/LanguageContext'
 import { useScrollPosition } from '../hooks/useScrollPosition'
 import { getWhatsAppLink, siteConfig } from '../utils/config'
@@ -41,7 +41,7 @@ export default function Navbar() {
           : 'bg-transparent'
       }`}
     >
-      <nav className="container-wesal flex items-center justify-between gap-4 px-5 py-3 sm:px-8 md:px-12 lg:px-16">
+      <nav className="container-wesal flex items-center justify-between gap-4 px-5 py-3 sm:px-8 md:px-9 lg:px-12">
         <a href="#home" className="relative z-50 flex shrink-0 items-center gap-3" onClick={closeMenu}>
           <img
             src={logo}
