@@ -34,4 +34,6 @@ export const scaleIn = {
   },
 }
 
-export const viewportOnce = { once: true, amount: 0.2 }
+// "some" fires when any part is visible. A ratio like 0.2 never fires on
+// mobile when the section is taller than the screen, so the cards stay invisible.
+export const viewportOnce = { once: true, amount: 'some' }

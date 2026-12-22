@@ -45,7 +45,7 @@ export default function InvitationCard({ invitation, onPreview, onOrder }) {
         <div className="flex gap-2">
           <button
             type="button"
-            onClick={() => onPreview(invitation)}
+            onClick={() => window.open(invitation.url, '_blank')}
             className="inline-flex flex-1 items-center justify-center gap-2 border border-champagne/60 px-3 py-2.5 text-xs font-medium tracking-wide text-espresso transition hover:border-gold hover:bg-ivory"
           >
             <Eye className="h-3.5 w-3.5" />

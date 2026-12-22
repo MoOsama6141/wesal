@@ -12,13 +12,13 @@ export const siteConfig = {
   contact: {
     // Replace with your real WhatsApp number (country code, no + or spaces)
     whatsapp: '966549778051',
-    whatsappDisplay: '[رقم الواتساب]',
-    email: '[البريد الإلكتروني]',
+    whatsappDisplay: '966549778051',
+    email: 'wesal.invitation@gmail.com',
   },
   social: {
-    instagram: 'https://instagram.com/wesal.sa',
-    facebook: 'https://facebook.com/',
-    tiktok: 'https://tiktok.com/',
+    instagram: 'https://www.instagram.com/wesal_791?gwpx=N3hzcWF2ZHRsbmhy',
+    facebook: 'https://www.facebook.com/share/1Gjv6NCEPf/',
+    tiktok: 'https://www.tiktok.com/@wesal0189',
   },
   order: {
     // Placeholder — do not invent real prices or payment numbers

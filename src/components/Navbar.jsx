@@ -41,7 +41,7 @@ export default function Navbar() {
           : 'bg-transparent'
       }`}
     >
-      <nav className="container-wesal flex items-center justify-between gap-4 px-5 py-3 sm:px-8 md:px-9 lg:px-12">
+      <nav className="container-wesal flex items-center justify-between gap-4 px-5 py-[6px] sm:px-8 md:px-9 lg:px-12">
         <a href="#home" className="relative z-50 flex shrink-0 items-center gap-3" onClick={closeMenu}>
           <img
             src={logo}

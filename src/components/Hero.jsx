@@ -12,9 +12,10 @@ import { getWhatsAppLink, siteConfig } from '../utils/config'
 import CtaWithLeaves from './decor/CtaWithLeaves'
 import FloatingPetals from './decor/FloatingPetals'
 import HeartDivider from './decor/HeartDivider'
+import heroImage from '../assets/images/hero.jpg'
 
 const HERO_IMAGE =
-  'https://images.unsplash.com/photo-1519741497674-611481863552?w=1600&q=85'
+  heroImage
 
 const tileIcons = {
   designs: Images,

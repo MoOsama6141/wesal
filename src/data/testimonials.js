@@ -1,6 +1,11 @@
 /**
  * Sample testimonials — clearly marked until real client reviews are provided.
  */
+
+import image1 from '../assets/images/wordpic1.jpg'
+import image2 from '../assets/images/wordpic2.jpg'
+import image3 from '../assets/images/wordpic3.jpg'
+import image4 from '../assets/images/wordpic4.jpg'
 export const testimonials = [
   {
     id: 1,
@@ -12,7 +17,7 @@ export const testimonials = [
       'An elegant experience from the first message. The invitation exceeded our expectations, and every guest was impressed.',
     rating: 5,
     image:
-      'https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=600&q=80',
+      image1,
     isSample: true,
   },
   {
@@ -25,7 +30,7 @@ export const testimonials = [
       'The details were incredibly precise, and revisions were easy. Our invitation truly reflected who we are.',
     rating: 5,
     image:
-      'https://images.unsplash.com/photo-1460978812857-470ed1c77af0?w=600&q=80',
+      image2,
     isSample: true,
   },
   {
@@ -38,7 +43,7 @@ export const testimonials = [
       'From the first moment it felt luxurious. Sharing the link was easy, and it looked beautiful on mobile.',
     rating: 5,
     image:
-      'https://images.unsplash.com/photo-1529636798458-92182e662485?w=600&q=80',
+      image3,
     isSample: true,
   },
   {
@@ -51,7 +56,7 @@ export const testimonials = [
       'Highly professional with creative touches. We recommend it to any couple seeking an exceptional invite.',
     rating: 5,
     image:
-      'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80',
+      image4,
     isSample: true,
   },
 ]
