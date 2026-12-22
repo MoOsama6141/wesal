@@ -11,7 +11,7 @@ export const siteConfig = {
   },
   contact: {
     // Replace with your real WhatsApp number (country code, no + or spaces)
-    whatsapp: '+966549778051',
+    whatsapp: '966549778051',
     whatsappDisplay: '[رقم الواتساب]',
     email: '[البريد الإلكتروني]',
   },
