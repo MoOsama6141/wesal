@@ -1,17 +1,20 @@
-import { motion } from 'framer-motion'
-import { Heart, Send, Sparkles } from 'lucide-react'
-import { useLanguage } from '../context/LanguageContext'
-import { fadeUp, staggerContainer, viewportOnce } from '../utils/motion'
-import FloatingPetals from './decor/FloatingPetals'
-import SectionHeading from './ui/SectionHeading'
+import { motion } from "framer-motion";
+import { Heart, Send, Sparkles } from "lucide-react";
+import { useLanguage } from "../context/LanguageContext";
+import { fadeUp, staggerContainer, viewportOnce } from "../utils/motion";
+import FloatingPetals from "./decor/FloatingPetals";
+import SectionHeading from "./ui/SectionHeading";
 
-const icons = [Sparkles, Send, Heart]
+const icons = [Sparkles, Send, Heart];
 
 export default function HowItWorks() {
-  const { t } = useLanguage()
+  const { t } = useLanguage();
 
   return (
-    <section id="how" className="section-padding relative overflow-hidden bg-cream">
+    <section
+      id="how"
+      className="section-padding relative overflow-hidden bg-cream"
+    >
       <div
         className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-champagne/50 to-transparent"
         aria-hidden="true"
@@ -35,7 +38,7 @@ export default function HowItWorks() {
           />
 
           {t.how.steps.map((step, index) => {
-            const Icon = icons[index]
+            const Icon = icons[index];
             return (
               <motion.li
                 key={step.number}
@@ -43,12 +46,12 @@ export default function HowItWorks() {
                 className="relative flex flex-col items-center text-center md:items-center"
               >
                 {/* Mobile vertical connector */}
-                {index < t.how.steps.length - 1 ? (
+                {/* {index < t.how.steps.length - 1 ? (
                   <div
-                    className="absolute start-1/2 top-[5.5rem] h-[calc(100%-2rem)] w-px -translate-x-1/2 bg-gradient-to-b from-champagne to-transparent md:hidden"
+                    className="absolute start-1/2 top-[5.5rem] h-[calc(100%-2rem)] w-px -translate-x-1/2 bg-gradient-to-b from-champagne to-transparent sm:hidden"
                     aria-hidden="true"
                   />
-                ) : null}
+                ) : null} */}
 
                 <div className="relative z-10 mb-6 flex h-20 w-20 items-center justify-center rounded-full border border-champagne/60 bg-cream shadow-[var(--shadow-soft)]">
                   <Icon className="h-7 w-7 text-bronze" strokeWidth={1.4} />
@@ -64,10 +67,10 @@ export default function HowItWorks() {
                   {step.description}
                 </p>
               </motion.li>
-            )
+            );
           })}
         </motion.ol>
       </div>
     </section>
-  )
+  );
 }
