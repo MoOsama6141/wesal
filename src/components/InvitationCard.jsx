@@ -68,7 +68,7 @@
 
 
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Eye, ShoppingBag } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
@@ -83,6 +83,7 @@ export default function InvitationCard({
 
   const videoRef = useRef(null)
   const cardRef = useRef(null)
+  const [isPreviewing, setIsPreviewing] = useState(false)
 
   const name = isAr ? invitation.nameAr : invitation.nameEn
   const description = isAr
@@ -99,42 +100,25 @@ export default function InvitationCard({
     })
   }
 
-  const stopPreview = () => {
-    const video = videoRef.current
-    if (!video) return
-    video.pause()
-    video.currentTime = 0
-  }
-
   useEffect(() => {
     const isTouch = window.matchMedia('(hover: none)').matches
-
     if (!invitation.video || !isTouch || !cardRef.current) return undefined
 
     const observer = new IntersectionObserver(
       ([entry]) => {
+        const video = videoRef.current
         if (entry.isIntersecting) {
-          const video = videoRef.current
-          if (video && video.paused) {
-            video.play().catch((error) => {
-              if (error.name !== 'AbortError') {
-                console.error('Invitation preview playback failed:', error)
-              }
-            })
-          }
-        } else {
-          stopPreview()
+          setIsPreviewing(true)
+          startPreview()
+        } else if (video && !video.paused) {
+          video.pause()
         }
       },
       { threshold: 0.55 }
     )
 
     observer.observe(cardRef.current)
-
-    return () => {
-      observer.disconnect()
-      stopPreview()
-    }
+    return () => observer.disconnect()
   }, [invitation.video])
 
   return (
@@ -145,43 +129,50 @@ export default function InvitationCard({
       className="group flex flex-col overflow-hidden border border-ivory bg-cream"
       onMouseEnter={() => {
         if (invitation.video && window.matchMedia('(hover: hover)').matches) {
+          setIsPreviewing(true)
           startPreview()
-        }
-      }}
-      onMouseLeave={() => {
-        if (invitation.video && window.matchMedia('(hover: hover)').matches) {
-          stopPreview()
         }
       }}
     >
       <div className="relative flex items-center justify-center overflow-hidden bg-[#eee8df] px-4 py-10">
-        <div className="relative w-full max-w-[230px] rounded-[38px] border-[6px] border-[#242424] bg-[#111] p-[5px] shadow-[0_15px_35px_rgba(0,0,0,0.22)] transition-transform duration-500 group-hover:-translate-y-1">
-          <div className="pointer-events-none absolute left-1/2 top-[10px] z-20 h-[18px] w-[75px] -translate-x-1/2 rounded-full bg-black" />
+        <div className="relative aspect-[9/19.5] w-full max-w-[230px]">
+          <img
+            src={invitation.previewImage || invitation.image}
+            alt={name}
+            className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-300 ${
+              isPreviewing ? 'opacity-0' : 'opacity-100'
+            }`}
+            loading="lazy"
+          />
 
-          <div className="relative aspect-[9/19.5] overflow-hidden rounded-[29px] bg-white">
-            {invitation.video ? (
-              <video
-                ref={videoRef}
-                src={invitation.video}
-                className="h-full w-full object-cover"
-                muted
-                loop
-                playsInline
-                preload="none"
-                onError={() => {
-                  console.error(`Invitation preview video failed to load: ${name}`)
-                }}
-              />
-            ) : (
-              <img
-                src={invitation.previewImage || invitation.image}
-                alt={name}
-                className="h-full w-full object-cover"
-                loading="lazy"
-              />
-            )}
-            <div className="pointer-events-none absolute inset-0 z-10 rounded-[29px] bg-gradient-to-br from-white/10 via-transparent to-transparent" />
-          </div>
+          {invitation.video ? (
+            <div
+              className={`absolute inset-0 rounded-[38px] border-[6px] border-[#242424] bg-[#111] p-[5px] shadow-[0_15px_35px_rgba(0,0,0,0.22)] transition-all duration-300 ${
+                isPreviewing
+                  ? 'translate-y-0 scale-100 opacity-100'
+                  : 'pointer-events-none translate-y-1 scale-[0.98] opacity-0'
+              }`}
+            >
+              <div className="pointer-events-none absolute left-1/2 top-[10px] z-20 h-[18px] w-[75px] -translate-x-1/2 rounded-full bg-black" />
+
+              <div className="relative h-full overflow-hidden rounded-[29px] bg-white">
+                <video
+                  ref={videoRef}
+                  src={invitation.video}
+                  poster={invitation.previewImage || invitation.image}
+                  className="h-full w-full object-cover"
+                  muted
+                  loop
+                  playsInline
+                  preload="none"
+                  onError={() => {
+                    console.error(`Invitation preview video failed to load: ${name}`)
+                  }}
+                />
+                <div className="pointer-events-none absolute inset-0 z-10 rounded-[29px] bg-gradient-to-br from-white/10 via-transparent to-transparent" />
+              </div>
+            </div>
+          ) : null}
         </div>
 
         <div className="absolute bottom-4 left-0 right-0 z-20 text-center">
