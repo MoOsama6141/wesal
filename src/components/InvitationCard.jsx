@@ -82,7 +82,7 @@ export default function InvitationCard({
   const { t, isAr } = useLanguage()
 
   const videoRef = useRef(null)
-  const cardRef = useRef(null)
+  const previewRef = useRef(null)
   const [isPreviewing, setIsPreviewing] = useState(false)
 
   const name = isAr ? invitation.nameAr : invitation.nameEn
@@ -102,7 +102,7 @@ export default function InvitationCard({
 
   useEffect(() => {
     const isTouch = window.matchMedia('(hover: none)').matches
-    if (!invitation.video || !isTouch || !cardRef.current) return undefined
+    if (!invitation.video || !isTouch || !previewRef.current) return undefined
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -117,13 +117,12 @@ export default function InvitationCard({
       { threshold: 0.55 }
     )
 
-    observer.observe(cardRef.current)
+    observer.observe(previewRef.current)
     return () => observer.disconnect()
   }, [invitation.video])
 
   return (
     <motion.article
-      ref={cardRef}
       layout
       variants={fadeUp}
       className="group flex flex-col overflow-hidden border border-ivory bg-cream"
@@ -134,46 +133,40 @@ export default function InvitationCard({
         }
       }}
     >
-      <div className="relative flex items-center justify-center overflow-hidden bg-[#eee8df] px-4 py-10">
-        <div className="relative aspect-[9/19.5] w-full max-w-[230px]">
-          <img
-            src={invitation.previewImage || invitation.image}
-            alt={name}
-            className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-300 ${
-              isPreviewing ? 'opacity-0' : 'opacity-100'
+      <div
+        ref={previewRef}
+        className="relative aspect-[3/4] overflow-hidden bg-[#eee8df]"
+      >
+        <img
+          src={invitation.previewImage || invitation.image}
+          alt={name}
+          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${
+            isPreviewing ? 'opacity-0' : 'opacity-100'
+          }`}
+          loading="lazy"
+        />
+
+        {invitation.video ? (
+          <div
+            className={`absolute inset-0 bg-[#111] transition-opacity duration-300 ${
+              isPreviewing ? 'opacity-100' : 'pointer-events-none opacity-0'
             }`}
-            loading="lazy"
-          />
-
-          {invitation.video ? (
-            <div
-              className={`absolute inset-0 rounded-[38px] border-[6px] border-[#242424] bg-[#111] p-[5px] shadow-[0_15px_35px_rgba(0,0,0,0.22)] transition-all duration-300 ${
-                isPreviewing
-                  ? 'translate-y-0 scale-100 opacity-100'
-                  : 'pointer-events-none translate-y-1 scale-[0.98] opacity-0'
-              }`}
-            >
-              <div className="pointer-events-none absolute left-1/2 top-[10px] z-20 h-[18px] w-[75px] -translate-x-1/2 rounded-full bg-black" />
-
-              <div className="relative h-full overflow-hidden rounded-[29px] bg-white">
-                <video
-                  ref={videoRef}
-                  src={invitation.video}
-                  poster={invitation.previewImage || invitation.image}
-                  className="h-full w-full object-cover"
-                  muted
-                  loop
-                  playsInline
-                  preload="none"
-                  onError={() => {
-                    console.error(`Invitation preview video failed to load: ${name}`)
-                  }}
-                />
-                <div className="pointer-events-none absolute inset-0 z-10 rounded-[29px] bg-gradient-to-br from-white/10 via-transparent to-transparent" />
-              </div>
-            </div>
-          ) : null}
-        </div>
+          >
+            <video
+              ref={videoRef}
+              src={invitation.video}
+              poster={invitation.previewImage || invitation.image}
+              className="h-full w-full object-contain"
+              muted
+              loop
+              playsInline
+              preload="none"
+              onError={() => {
+                console.error(`Invitation preview video failed to load: ${name}`)
+              }}
+            />
+          </div>
+        ) : null}
 
         <div className="absolute bottom-4 left-0 right-0 z-20 text-center">
           <p className="font-display text-xl text-white drop-shadow-[0_2px_5px_rgba(0,0,0,0.8)]">
