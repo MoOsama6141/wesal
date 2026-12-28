@@ -10,16 +10,16 @@ import img5 from "../assets/images/img5.jpeg";
 import img6 from "../assets/images/img6.jpeg";
 import img7 from "../assets/images/img7.jpeg";
 import img8 from "../assets/images/img8.jpeg";
-import adamAndLayanVideo from "../assets/videos/adam&layan.MP4";
-import SarahAndAbdullahVideo from "../assets/videos/sarah&abdullah.MP4";
+import adamAndLayanVideo from "../assets/videos/adam&layan.mp4";
+import SarahAndAbdullahVideo from "../assets/videos/sarah&abdullah.mp4";
 // import AbdullahAndSarahhVideo from "../assets/videos/abdullah&sarah.MP4";
-import ahmedAndEmanVideo from "../assets/videos/ahmed&eman.MP4";
-import ahmedAndMonaVideo from "../assets/videos/ahmed&mona.MP4";
-import hazemAndAmiraVideo from "../assets/videos/hazem&amira.MP4";
-import majedAndHiaVideo from "../assets/videos/majed&hia.MP4";
-import omarAndLaylaVideo from "../assets/videos/omar&layla.MP4";
-import omarAndNoorVideo from "../assets/videos/omar&noor.MP4";
-import mohamedAndTokaVideo from "../assets/videos/mohamed&toka.MP4";
+import ahmedAndEmanVideo from "../assets/videos/ahmed&eman.mp4";
+import ahmedAndMonaVideo from "../assets/videos/ahmed&mona.mp4";
+import hazemAndAmiraVideo from "../assets/videos/hazem&amira.mp4";
+import majedAndHiaVideo from "../assets/videos/majed&hia.mp4";
+import omarAndLaylaVideo from "../assets/videos/omar&layla.mp4";
+import omarAndNoorVideo from "../assets/videos/omar&noor.mp4";
+import mohamedAndTokaVideo from "../assets/videos/mohamed&toka.mp4";
 
 export const categories = [
   { id: "all", ar: "جميع التصميمات", en: "All Designs" },
